@@ -1,0 +1,5 @@
+﻿tag,description,io_type,fail_safe,notes
+PB_START,Sequence start pushbutton,DI,OFF,Field wiring and terminal allocation remain in QElectroTech
+PB_STOP,Normal stop pushbutton,DI,OFF,Not a safety stop
+M1_RUN,Motor M1 running feedback,DI,OFF,Verify feedback source in issued drawing
+M2_RUN,Motor M2 running feedback,DI,OFF,Verify feedback source in issued drawing

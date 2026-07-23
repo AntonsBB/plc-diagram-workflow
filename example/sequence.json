@@ -1,0 +1,98 @@
+{
+  "title": "Sequential motor start",
+  "revision": "A",
+  "steps": [
+    {
+      "id": "idle",
+      "label": "Idle / ready",
+      "kind": "initial"
+    },
+    {
+      "id": "start_m1",
+      "label": "Start motor M1",
+      "kind": "action"
+    },
+    {
+      "id": "start_m2",
+      "label": "Start motor M2",
+      "kind": "action"
+    },
+    {
+      "id": "running",
+      "label": "Both motors running",
+      "kind": "action"
+    },
+    {
+      "id": "fault",
+      "label": "Trip / timeout",
+      "kind": "fault"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "start_m1",
+      "condition": "PB_START && permissives"
+    },
+    {
+      "from": "start_m1",
+      "to": "start_m2",
+      "condition": "M1_RUN && t >= 2 s"
+    },
+    {
+      "from": "start_m2",
+      "to": "running",
+      "condition": "M2_RUN"
+    },
+    {
+      "from": "start_m1",
+      "to": "fault",
+      "condition": "M1 timeout || trip"
+    },
+    {
+      "from": "start_m2",
+      "to": "fault",
+      "condition": "M2 timeout || trip"
+    },
+    {
+      "from": "running",
+      "to": "idle",
+      "condition": "PB_STOP"
+    },
+    {
+      "from": "fault",
+      "to": "idle",
+      "condition": "RESET && trips clear"
+    }
+  ],
+  "tags": [
+    {
+      "tag": "PB_START",
+      "description": "Sequence start pushbutton",
+      "io_type": "DI",
+      "fail_safe": "OFF",
+      "notes": "Field wiring and terminal allocation remain in QElectroTech"
+    },
+    {
+      "tag": "PB_STOP",
+      "description": "Normal stop pushbutton",
+      "io_type": "DI",
+      "fail_safe": "OFF",
+      "notes": "Not a safety stop"
+    },
+    {
+      "tag": "M1_RUN",
+      "description": "Motor M1 running feedback",
+      "io_type": "DI",
+      "fail_safe": "OFF",
+      "notes": "Verify feedback source in issued drawing"
+    },
+    {
+      "tag": "M2_RUN",
+      "description": "Motor M2 running feedback",
+      "io_type": "DI",
+      "fail_safe": "OFF",
+      "notes": "Verify feedback source in issued drawing"
+    }
+  ]
+}

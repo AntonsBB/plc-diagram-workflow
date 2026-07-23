@@ -1,0 +1,24 @@
+digraph PLC {
+  graph [rankdir="LR", bgcolor="#07111f", pad="0.35", nodesep="0.65", ranksep="0.9"];
+  node [shape="box", style="rounded,filled", fontname="Arial", fontsize="12", color="#5b8cff", fontcolor="#edf6ff", fillcolor="#101d33", margin="0.18,0.11"];
+  edge [fontname="Arial", fontsize="10", color="#79d9ff", fontcolor="#c6e9ff", arrowsize="0.75"];
+  label="Sequential motor start  ·  Rev A  ·  git uncommitted";
+  labelloc="t";
+  fontname="Arial";
+  fontcolor="#edf6ff";
+  fontsize="16";
+  "idle" [label="idle\nIdle / ready", shape="doublecircle", fillcolor="#132942", color="#39c7ff"];
+  "start_m1" [label="start_m1\nStart motor M1", shape="box", fillcolor="#101d33", color="#5b8cff"];
+  "start_m2" [label="start_m2\nStart motor M2", shape="box", fillcolor="#101d33", color="#5b8cff"];
+  "running" [label="running\nBoth motors running", shape="box", fillcolor="#101d33", color="#5b8cff"];
+  "fault" [label="fault\nTrip / timeout", shape="octagon", fillcolor="#311a2b", color="#ff5c9a"];
+  "idle" -> "start_m1" [label="PB_START && permissives"];
+  "start_m1" -> "start_m2" [label="M1_RUN && t >= 2 s"];
+  "start_m2" -> "running" [label="M2_RUN"];
+  "start_m1" -> "fault" [label="M1 timeout || trip"];
+  "start_m2" -> "fault" [label="M2 timeout || trip"];
+  "running" -> "idle" [label="PB_STOP"];
+  "fault" -> "idle" [label="RESET && trips clear"];
+  safety [shape="note", label="DOCUMENTATION ONLY\nVerify wiring, protection and safety logic", fillcolor="#1d2430", color="#8a9bb8", fontcolor="#d7e2f2"];
+  safety -> "idle" [style="dashed", arrowhead="none", color="#63728a"];
+}
